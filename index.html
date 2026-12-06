@@ -34,6 +34,8 @@ h1{font-size:26px;font-weight:800;color:var(--navy);letter-spacing:.2px}
 .k5{grid-template-columns:repeat(4,1fr)}
 .g2{grid-template-columns:1.25fr 1fr}
 .g2b{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g3 .list{max-height:520px}
 .card{background:#fff;box-shadow:0 2px 12px rgba(25,45,90,.06);border:1px solid var(--line);border-radius:var(--r);padding:18px;position:relative}
 .card h3{font-size:16px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
 .card h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
@@ -162,9 +164,76 @@ footer{margin-top:22px;text-align:center;color:var(--mut);font-size:12.5px}
 .sdet .sn em{font-style:normal;color:var(--mut);font-weight:500}
 .sdet b{display:block;font-size:15px;direction:ltr;text-align:right;margin:3px 0}
 .sdet .sr{display:flex;flex-direction:column;gap:1px;font-size:11.5px}
-@media(max-width:1100px){.k5{grid-template-columns:repeat(2,1fr)}.g2,.g2b{grid-template-columns:1fr}}
+.kpi.clk{cursor:pointer;transition:.2s}
+.kpi.clk:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(25,45,90,.12);border-color:#b9c9ea}
+.kpi .hint{position:absolute;left:14px;bottom:10px;font-size:11px;color:var(--mut);opacity:0;transition:.2s}
+.kpi.clk:hover .hint{opacity:1}
+.mbox.wide{max-width:980px}
+.bdt{width:100%;border-collapse:collapse;min-width:0;font-size:13.5px;margin:6px 0 4px}
+.bdt th{position:static;text-align:center;padding:10px}
+.bdt th:first-child,.bdt td:first-child{text-align:right}
+.bdt td{text-align:center;padding:10px;border-top:1px solid var(--line)}
+.bdt td b{display:block;direction:ltr;font-size:15px}
+.bdt td small{color:var(--mut);font-size:11.5px;display:block}
+.bdt td .rp{font-size:11px;display:block;margin-top:2px}
+.bdt tr.tot td{background:#eef3fb;font-weight:800;border-top:2px solid var(--navy)}
+.bdt td.cl{cursor:pointer}
+.bdt td.cl:hover{background:#f2f6fd}
+.bdl{margin-top:14px}
+.bdl h4{font-size:14px;margin-bottom:8px;display:flex;justify-content:space-between}
+.bdl h4 span{color:var(--mut);font-weight:500;font-size:12.5px}
+.bdr{display:grid;grid-template-columns:1fr auto auto auto;gap:12px;align-items:center;padding:8px 10px;border-bottom:1px dashed var(--line);font-size:13px;cursor:pointer}
+.bdr:hover{background:#f3f6fb}
+.bdr b{direction:ltr;min-width:90px;text-align:left}
+.bdg{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.bdgh{background:var(--navy);color:#fff;font-weight:800;font-size:14px;padding:9px 12px;display:flex;justify-content:space-between}
+.bdgh span{font-weight:500;font-size:13px}
+.bdsh{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#f3f6fb;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.bdsh b,.bdl h4 span b{color:var(--tx);font-weight:800;font-size:14.5px}
+.bdsh b.am,.bdl h4 span b.am{font-size:15.5px;color:var(--navy)}
+.bdsh i,.bdgh i,.bdl h4 i{font-style:normal;margin:0 4px;opacity:.6}
+.bdgh span b{font-weight:800;font-size:15px}
+.bdg .bdr{padding-inline:12px}
+@media(max-width:1100px){.k5{grid-template-columns:repeat(2,1fr)}.g2,.g2b,.g3{grid-template-columns:1fr}}
 @media(max-width:640px){.k5{grid-template-columns:1fr 1fr}.stages{grid-template-columns:1fr}h1{font-size:21px}.hr{grid-template-columns:110px 1fr auto}}
-@media print{body{background:#fff;color:#000}.tabs,.tools{display:none}}
+.expbtn{margin-inline-start:auto;cursor:pointer;border:1px solid var(--navy);background:#fff;color:var(--navy);padding:11px 20px;border-radius:14px;font:inherit;font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center;transition:.2s}
+.expbtn:hover{background:var(--navy);color:#fff}
+.ponly{display:none}
+@page{size:A4 landscape;margin:9mm}
+@media print{
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:13px}
+  .tabs,.tools,.expbtn,.hint,.modal{display:none!important}
+  .ponly{display:block}
+  .wrap{max-width:none;padding:0}
+  header{box-shadow:none;padding:14px 18px;border-radius:14px}
+  header:after{display:none}
+  .sec{margin-top:12px}
+  .k5{grid-template-columns:repeat(4,1fr)!important;margin-top:12px}
+  .g3{grid-template-columns:repeat(3,1fr)!important}
+  .list,.g3 .list{max-height:none!important;overflow:visible!important}
+  .card{box-shadow:none;padding:12px}
+  .kpi,.cmp{break-inside:avoid}
+  .it,.al{break-inside:avoid}
+  .tbw{overflow:visible}
+  .g3{break-before:page;page-break-before:always;margin-top:0;gap:10px}
+  .g3 .card{padding:10px 10px 8px}
+  .g3 .card h3{margin-bottom:8px;font-size:14.5px}
+  .g3 .list{gap:5px}
+  .g3 .it{padding:5px 8px;gap:8px;grid-template-columns:48px 1fr auto}
+  .g3 .it .o{font-size:12.5px}
+  .g3 .it .m{font-size:10.5px}
+  .g3 .dt{padding:3px 2px}
+  .g3 .dt b{font-size:15px}
+  .g3 .dt span{font-size:9.5px}
+  .g3 .al{padding:6px 8px;gap:8px}
+  .g3 .al .ai{width:26px;height:26px;font-size:13px}
+  .g3 .al .at{font-size:12.5px}
+  .g3 .al .ad{font-size:10.5px;line-height:1.45}
+  .g3 .rank{width:22px;height:22px;font-size:11.5px}
+  .g3 .pill{font-size:10px;padding:2px 7px}
+  .it.soon{box-shadow:none}
+  .cmp h3 small{display:none}
+}
 </style>
 </head>
 <body>
@@ -188,6 +257,7 @@ footer{margin-top:22px;text-align:center;color:var(--mut);font-size:12.5px}
   <button class="tab on" data-t="sum">📋 الملخص التنفيذي</button>
   <button class="tab" data-t="labor">⚖️ القضايا العمالية <span class="n" id="n-labor"></span></button>
   <button class="tab" data-t="comm">🏢 القضايا التجارية <span class="n" id="n-comm"></span></button>
+  <button class="expbtn" id="expBtn" onclick="exportPDF()" title="تصدير الملخص التنفيذي كملف PDF">⬇️ تصدير PDF</button>
 </div>
 
 <div id="view"></div>
@@ -279,10 +349,10 @@ function render(){
   const isComm = TAB==='comm';
 
   let h = `<div class="grid k5">
-    ${kpi('عدد القضايا', cnt.length, 'قضية (بدون تكرار)', 'var(--blue)','📁')}
-    ${kpi('الشركة مدعية', fmt(sum(P)), `${P.length} قضية · ${tot?Math.round(sum(P)/tot*100):0}% من الإجمالي`, 'var(--teal)','📤')}
-    ${kpi('الشركة مدعى عليها', fmt(sum(D)), `${D.length} قضية · ${tot?Math.round(sum(D)/tot*100):0}% من الإجمالي`, 'var(--red)','📥')}
-    ${kpi('جلسات قادمة', upcoming.length, `${soon.length} جلسة خلال 7 أيام`, 'var(--violet)','📅')}
+    ${kpi('عدد القضايا', cnt.length, 'قضية (بدون تكرار)', 'var(--blue)','📁','all')}
+    ${kpi('الشركة مدعية', fmt(sum(P)), `${P.length} قضية · ${tot?Math.round(sum(P)/tot*100):0}% من الإجمالي`, 'var(--teal)','📤','P')}
+    ${kpi('الشركة مدعى عليها', fmt(sum(D)), `${D.length} قضية · ${tot?Math.round(sum(D)/tot*100):0}% من الإجمالي`, 'var(--red)','📥','D')}
+    ${kpi('جلسات قادمة', upcoming.length, `${soon.length} جلسة خلال 7 أيام`, 'var(--violet)','📅','sess')}
   </div>`;
 
   // المراحل + الدائرة
@@ -367,6 +437,53 @@ function render(){
   drawTable();
 }
 
+
+let BDK=null, BDF=null;
+function showBD(key, fType, fStage){
+  BDK=key; BDF={t:fType||null,s:fStage||null};
+  const types = TAB==='sum'?['labor','comm']:[TAB];
+  const TN = {labor:'القضايا العمالية',comm:'القضايا التجارية'};
+  const sum = a => a.reduce((s,c)=>s+c.amt,0);
+  const isS = key==='sess';
+  const titles = {all:'تفاصيل عدد القضايا والمبالغ',P:'تفاصيل القضايا: الشركة مدعية',D:'تفاصيل القضايا: الشركة مدعى عليها',sess:'تفاصيل الجلسات القادمة'};
+  const pick = k => isS
+    ? DATA[k].filter(c=>c.date && gDate(c.date) && daysFrom(gDate(c.date))>=0)
+    : DATA[k].filter(c=>!c.dup && (key==='all'||c.role===key));
+  const cell = (a,tk,st) => { const v=sum(a), wk=a.filter(c=>daysFrom(gDate(c.date))<=7).length;
+    const click = a.length?`class="cl" onclick="showBD('${key}',${tk?`'${tk}'`:'null'},${st?`'${st}'`:'null'})"`:'';
+    if(isS) return `<td ${click}><b>${a.length}</b><small>جلسة</small>${wk?`<span class="rp" style="color:var(--gold)">${wk} خلال 7 أيام</span>`:''}</td>`;
+    return `<td ${click}><b>${fmt(v)}</b><small>${a.length} قضية</small>${key==='all'&&a.length?`<span class="rp" style="color:var(--teal)">مدعية ${fmt(sum(a.filter(c=>c.role==='P')))}</span><span class="rp" style="color:var(--red)">مدعى عليها ${fmt(sum(a.filter(c=>c.role==='D')))}</span>`:''}</td>`; };
+  const ORD=['تحت التنفيذ','متداولة','تراضي'];
+  const row = (n,a,tk,cls) => `<tr class="${cls||''}"><td style="font-weight:800">${n}</td>${ORD.map(s=>cell(a.filter(c=>c.stage===s),tk,s)).join('')}${cell(a,tk,null)}</tr>`;
+  const per = types.map(k=>({k,a:pick(k)}));
+  const allA = per.flatMap(x=>x.a);
+  let rows = per.map(x=>row(TN[x.k],x.a,x.k)).join('');
+  if(types.length>1) rows += row('الإجمالي',allA,null,'tot');
+  else rows = rows.replace('<tr class="">','<tr class="tot">');
+  // القائمة
+  let list = allA.filter(c=>(!BDF.t||c.id.startsWith(BDF.t))&&(!BDF.s||c.stage===BDF.s));
+  const ftxt = [BDF.t?TN[BDF.t]:'', BDF.s||''].filter(Boolean).join(' · ') || 'الكل';
+  const item = c => { const tp=c.id.startsWith('labor')?'عمالية':'تجارية';
+    if(isS){ const g=gDate(c.date), d=daysFrom(g); return `<div class="bdr" onclick="openCase('${c.id}')"><div><span style="font-weight:700">${esc(c.opp)}</span><div style="font-size:11.5px;color:var(--mut)">${esc(c.subj||'—')}</div></div><span>${c.date}هـ</span><span style="color:var(--mut)">${gTxt(g)}</span><span class="pill ${d<=7?'p-gold':'p-blue'}">${d===0?'اليوم':d===1?'غدًا':'بعد '+d+' يوم'}</span></div>`; }
+    return `<div class="bdr" onclick="openCase('${c.id}')"><div><span style="font-weight:700">${esc(c.opp)}</span><div style="font-size:11.5px;color:var(--mut)">${esc(c.subj||'—')}</div></div><span></span><span style="color:${ROLE_C[c.role]};font-size:12px">${c.role==='P'?'مدعية':'مدعى عليها'}</span><b>${fmt(c.amt)}</b></div>`; };
+  const srt = a => isS ? a.sort((x,y)=>daysFrom(gDate(x.date))-daysFrom(gDate(y.date))) : a.sort((x,y)=>y.amt-x.amt);
+  const info = a => isS ? `<b>${a.length}</b> جلسة` : `<b>${a.length}</b> قضية <i>·</i> <b class="am">${fmt(sum(a))}</b> ر.س`;
+  const lst = types.filter(k=>!BDF.t||BDF.t===k).map(k=>{ const ak=list.filter(c=>c.id.startsWith(k)); if(!ak.length) return '';
+    return `<div class="bdg"><div class="bdgh">${TN[k]}<span>${info(ak)}</span></div>${ORD.map(st=>{ const as=srt(ak.filter(c=>c.stage===st)); if(!as.length) return '';
+      return `<div class="bdsh"><span class="pill ${STAGE_CLS[st]}">${st}</span><span>${info(as)}</span></div>${as.map(item).join('')}`; }).join('')}</div>`; }).join('');
+  document.getElementById('mbox').className='mbox wide';
+  document.getElementById('mbox').innerHTML = `<button class="x" onclick="closeM()">×</button><h2>${titles[key]}</h2>
+    <div style="color:var(--mut);font-size:13px;margin:4px 0 12px">${isS?'عدد الجلسات القادمة من تاريخ التقرير':'المبالغ بالريال · بدون تكرار'} · اضغط على أي خانة لعرض قضاياها</div>
+    <div class="tbw"><table class="bdt"><thead><tr><th>النوع</th>${ORD.map(s=>`<th>${s}</th>`).join('')}<th>الإجمالي</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="bdl"><h4>${isS?'الجلسات':'القضايا'}: ${ftxt}<span>${info(list)}</span></h4>${lst||'<div class="empty">لا توجد</div>'}</div>`;
+  document.getElementById('modal').classList.add('on');
+}
+function exportPDF(){
+  if(TAB!=='sum') goTab('sum');
+  closeM();
+  const old=document.title; document.title='الملخص التنفيذي - تقرير القضايا العمالية و التجارية 06-12-2026';
+  setTimeout(()=>{ window.print(); document.title=old; },150);
+}
 function goTab(k){ document.querySelector(`.tab[data-t=${k}]`).click(); }
 function renderSummary(){
   const sum = a => a.reduce((s,c)=>s+c.amt,0);
@@ -379,10 +496,10 @@ function renderSummary(){
   const sess = allRows.filter(c=>c.date && gDate(c.date)).map(c=>({c,g:gDate(c.date),d:daysFrom(gDate(c.date))})).filter(x=>x.d>=0).sort((a,b)=>a.d-b.d);
   const wk = sess.filter(x=>x.d<=7);
   let h = `<div class="grid k5">
-    ${kpi('إجمالي القضايا', allC.length, `العمالية ${cnt('labor').length} · التجارية ${cnt('comm').length} (بدون تكرار)`, 'var(--navy)','📁')}
-    ${kpi('الشركة مدعية', fmt(sum(P)), `${P.length} قضية · ${Math.round(sum(P)/tot*100)}% من إجمالي ${fmt(tot)}`, 'var(--teal)','📤')}
-    ${kpi('الشركة مدعى عليها', fmt(sum(D)), `${D.length} قضية · ${Math.round(sum(D)/tot*100)}% من إجمالي ${fmt(tot)}`, 'var(--red)','📥')}
-    ${kpi('جلسات خلال 7 أيام', wk.length, `من أصل ${sess.length} جلسة قادمة`, 'var(--violet)','📅')}
+    ${kpi('إجمالي القضايا', allC.length, `العمالية ${cnt('labor').length} · التجارية ${cnt('comm').length} (بدون تكرار)`, 'var(--navy)','📁','all')}
+    ${kpi('الشركة مدعية', fmt(sum(P)), `${P.length} قضية · ${Math.round(sum(P)/tot*100)}% من إجمالي ${fmt(tot)}`, 'var(--teal)','📤','P')}
+    ${kpi('الشركة مدعى عليها', fmt(sum(D)), `${D.length} قضية · ${Math.round(sum(D)/tot*100)}% من إجمالي ${fmt(tot)}`, 'var(--red)','📥','D')}
+    ${kpi('جلسات خلال 7 أيام', wk.length, `من أصل ${sess.length} جلسة قادمة`, 'var(--violet)','📅','sess')}
   </div>`;
 
   // جدول المقارنة
@@ -395,24 +512,10 @@ function renderSummary(){
     <tbody>${line('القضايا العمالية',cnt('labor'),'','labor')}${line('القضايا التجارية',cnt('comm'),'','comm')}${line('الإجمالي',allC,'tot')}</tbody></table></div></div>`;
 
   // تركيب المبالغ حسب المرحلة + أكبر القضايا
-  const stack = (n,a) => { const s=sum(a);
-    const parts = STAGES.map(st=>{ const x=a.filter(c=>c.stage===st); return {st,v:sum(x),n:x.length,p:sum(x.filter(c=>c.role==='P')),d:sum(x.filter(c=>c.role==='D'))}; });
-    return `<div class="srow"><div class="h">${n}<span style="direction:rtl">${a.length} قضية · ${fmt(s)} ر.س</span></div>
-    <div class="stack">${parts.map(x=>{ const p=s?x.v/s*100:0; return p>0?`<i style="width:${p}%;background:${STAGE_C[x.st]}" title="${x.st}: ${fmt(x.v)}">${p>=8?Math.round(p)+'%':''}</i>`:''; }).join('')}</div>
-    <div class="sdet">${parts.map(x=>`<div style="--c:${STAGE_C[x.st]}"><div class="sn">${x.st}<em>${x.n} قضية</em></div><b>${fmt(x.v)}</b>
-      <div class="sr"><span style="color:var(--teal)">مدعية ${fmt(x.p)}</span><span style="color:var(--red)">مدعى عليها ${fmt(x.d)}</span></div></div>`).join('')}</div></div>`; };
-  const top = allC.slice().sort((a,b)=>b.amt-a.amt).slice(0,6);
-  h += `<div class="grid g2b sec">
-    <div class="card"><h3><span class="dot"></span>توزيع المبالغ حسب المرحلة</h3>
-      ${stack('القضايا العمالية',cnt('labor'))}${stack('القضايا التجارية',cnt('comm'))}${stack('الإجمالي',allC)}
-      <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)">${STAGES.map(s=>`<span><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:${STAGE_C[s]};vertical-align:middle;margin-left:5px"></span>${s}</span>`).join('')}</div>
-    </div>
-    <div class="card"><h3><span class="dot"></span>أكبر القضايا من حيث المبلغ</h3><div class="list" style="max-height:none">
-      ${top.map((c,i)=>`<div class="it" style="grid-template-columns:30px 1fr auto" onclick="openCase('${c.id}')"><div class="rank">${i+1}</div>
-        <div><div class="o">${esc(c.opp)}</div><div class="m">${c.id.startsWith('labor')?'عمالية':'تجارية'} · ${c.stage} · ${c.role==='P'?'الشركة مدعية':'الشركة مدعى عليها'}</div></div>
-        <div style="text-align:left"><div style="font-weight:800;direction:ltr">${fmt(c.amt)}</div><div style="font-size:11.5px;color:var(--mut)">${Math.round(c.amt/tot*100)}% من الإجمالي</div></div></div>`).join('')}
-    </div></div>
-  </div>`;
+  const top = allC.slice().sort((a,b)=>b.amt-a.amt).slice(0,7);
+  const topH = top.map((c,i)=>`<div class="it" style="grid-template-columns:30px 1fr auto" onclick="openCase('${c.id}')"><div class="rank">${i+1}</div>
+        <div><div class="o">${esc(c.opp)}</div><div class="m">${c.id.startsWith('labor')?'عمالية':'تجارية'} · ${c.stage} · ${c.role==='P'?'مدعية':'مدعى عليها'}</div></div>
+        <div style="text-align:left"><div style="font-weight:800;direction:ltr">${fmt(c.amt)}</div><div style="font-size:11.5px;color:var(--mut)">${Math.round(c.amt/tot*100)}% من الإجمالي</div></div></div>`).join('');
 
   // التنبيهات
   const al = [];
@@ -430,9 +533,10 @@ function renderSummary(){
     return `<div class="it ${d<=7?'soon':''}" onclick="openCase('${c.id}')"><div class="dt"><b>${hp.d}</b><span>${HM[hp.m-1]}</span></div>
       <div><div class="o">${esc(c.opp)}</div><div class="m">${c.id.startsWith('labor')?'عمالية':'تجارية'} · ${c.stage} · ${gTxt(g)}</div></div>
       <span class="pill ${d<=7?'p-gold':'p-blue'}">${d===0?'اليوم':d===1?'غدًا':'بعد '+d+' يوم'}</span></div>`; }).join('');
-  h += `<div class="grid g2b sec">
-    <div class="card"><h3><span class="dot"></span>تنبيهات ونقاط مهمة</h3><div class="list" style="max-height:440px">${al.map(a=>`<div class="al" onclick="openCase('${a.c.id}')"><div class="ai" style="background:${a.bg}">${a.ic}</div><div><div class="at">${a.t}</div><div class="ad">${a.d}</div></div></div>`).join('')}</div></div>
-    <div class="card"><h3><span class="dot"></span>أقرب الجلسات القادمة<small>العمالية والتجارية</small></h3><div class="list" style="max-height:440px">${sessH||'<div class="empty">لا توجد</div>'}</div></div>
+  h += `<div class="grid g3 sec">
+    <div class="card"><h3><span class="dot"></span>أكبر القضايا من حيث المبلغ</h3><div class="list">${topH}</div></div>
+    <div class="card"><h3><span class="dot"></span>تنبيهات ونقاط مهمة</h3><div class="list">${al.map(a=>`<div class="al" onclick="openCase('${a.c.id}')"><div class="ai" style="background:${a.bg}">${a.ic}</div><div><div class="at">${a.t}</div><div class="ad">${a.d}</div></div></div>`).join('')}</div></div>
+    <div class="card"><h3><span class="dot"></span>أقرب الجلسات القادمة<small>العمالية والتجارية</small></h3><div class="list">${sessH||'<div class="empty">لا توجد</div>'}</div></div>
   </div>`;
   document.getElementById('view').innerHTML = h;
 }
@@ -442,7 +546,7 @@ function colChart(items,tot){
   <div class="colx">${items.map(i=>`<div>${i.n}<small>${i.cnt} قضية</small></div>`).join('')}</div>
   <div class="colAll" onclick="setRole('all')">الإجمالي: <b>${fmt(tot)}</b> ريال · عرض الكل</div>`;
 }
-function kpi(lb,v,s,c,ic){ return `<div class="card kpi" style="--c:${c}"><div class="ic">${ic}</div><div class="lb">${lb}</div><div class="v">${v}</div><div class="s">${s}</div></div>`; }
+function kpi(lb,v,s,c,ic,bk){ return `<div class="card kpi ${bk?'clk':''}" style="--c:${c}" ${bk?`onclick="showBD('${bk}')" title="اضغط لعرض التفاصيل"`:''}><div class="ic">${ic}</div><div class="lb">${lb}</div><div class="v">${v}</div><div class="s">${s}</div>${bk?'<div class="hint">اضغط للتفاصيل ↖</div>':''}</div>`; }
 
 function sortKey(c,k){
   if(k==='i') return DATA[TAB].indexOf(c);
@@ -473,11 +577,13 @@ function setRole(r){ RL=r; render(); document.querySelector('.tbw').scrollIntoVi
 function searchFor(t){ Q=t; ST='all'; RL='all'; render(); document.querySelector('.tbw').scrollIntoView({behavior:'smooth',block:'center'}); }
 function openCase(id){
   const K = id.startsWith('labor')?'labor':'comm'; const c = DATA[K].find(x=>x.id===id); if(!c) return;
+  const back = document.getElementById('modal').classList.contains('on') && document.getElementById('mbox').classList.contains('wide');
+  document.getElementById('mbox').className='mbox';
   const [st,cl]=statusOf(c); const g = c.date?gDate(c.date):null;
   const R = (k,v)=> v!==undefined && v!=='' && v!==null ? `<div class="mrow"><span>${k}</span><div>${v}</div></div>`:'';
   let inst='';
   if(c.inst && c.inst.length) inst = c.inst.map((x,i)=>R(`القسط ${i+1}`, `${fmt(x.amt)} ر.س · ${isoD(x.due)?gTxt(isoD(x.due)):esc(x.due)} ${x.paid?'<span class="pill p-green">مسدد</span>':''}`)).join('');
-  document.getElementById('mbox').innerHTML = `<button class="x" onclick="closeM()">×</button><h2>${esc(c.opp)}</h2>
+  document.getElementById('mbox').innerHTML = `<button class="x" onclick="closeM()">×</button>${back?`<button class="x" style="margin-left:8px;font-size:14px;width:auto;padding:0 12px" onclick="showBD(BDK,BDF.t,BDF.s)">→ رجوع</button>`:''}<h2>${esc(c.opp)}</h2>
     <div style="margin:6px 0 14px;display:flex;gap:8px;flex-wrap:wrap"><span class="pill ${STAGE_CLS[c.stage]}">${K==='labor'?'عمالية':'تجارية'} · ${c.stage}</span><span class="pill ${cl}">${st}</span></div>
     ${R('صفة الشركة',esc(c.roleT))}${R(amtLabel(c), c.amt?`<b style="direction:ltr;display:inline-block">${fmt(c.amt)}</b> ر.س`:'—')}
     ${R('الموضوع',esc(c.subj))}${R('المحكمة',esc(c.court))}
@@ -489,7 +595,7 @@ function openCase(id){
 function closeM(){ document.getElementById('modal').classList.remove('on'); }
 document.getElementById('modal').onclick = e=>{ if(e.target.id==='modal') closeM(); };
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeM(); });
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on')); b.classList.add('on'); TAB=b.dataset.t; ST='all'; RL='all'; Q=''; SORT={k:null,dir:1}; render(); });
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on')); b.classList.add('on'); TAB=b.dataset.t; document.getElementById('expBtn').style.display = TAB==='sum'?'':'none'; ST='all'; RL='all'; Q=''; SORT={k:null,dir:1}; render(); });
 for(const k in DATA) document.getElementById('n-'+k).textContent = DATA[k].filter(c=>!c.dup).length;
 render();
 </script>
